@@ -242,20 +242,53 @@ a:hover .arrow-icon{transform:translate(2px,-2px)}
 .certification-divider {width: 42px;height: 1px;background: #c5a36c;margin: 12px 0;}
 .certification-badge {position: relative;left: 50%;transform: translateX(-50%);}
 
-/* Minimal developer signature */
-.developer-credit {width: 100%;box-sizing: border-box;padding: 14px 12px 16px;margin: 0;display: flex;flex-direction: column;align-items: center;gap: 4px;text-align: center;background: #321b22;border-top: 1px solid rgba(231, 211, 190, 0.15);}
-.developer-credit-label {font-family: sans-serif;font-size: 8px;letter-spacing: 1.5px;color: #c2a9a7;}
-.developer-credit-name {display: inline-block;font-family: Georgia, serif;font-size: 14px;color: #f3e6dc;text-decoration: none;}
-.developer-credit-name:hover {color: #d8b28a;}
-.developer-credit-contact {display: inline-block;padding: 2px 6px;font-family: sans-serif;font-size: 10px;letter-spacing: 0.4px;color: #cdb8b4;text-decoration: none;}
+/* Sambhav Dev Logo Credit */
+.developer-credit {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 12px 16px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  background: #321b22;
+  border-top: 1px solid rgba(231, 211, 190, 0.15);
+}
 
-.phone-input {display: flex;align-items: stretch;gap: 0;}
-.phone-input .country-code {display: flex;align-items: center;padding: 0 14px;background: #f0e6dc;border: 1px solid #dfd1c6;border-right: 0;color: #642d3b;font-size: 15px;}
-.phone-input input {flex: 1;min-width: 0;}
-.phone-input {width: 100%;}
-.phone-input .country-code {flex-shrink: 0;border-right: 0;}
-.phone-input input {flex: 1;min-width: 0;}
-.phone-input:focus-within .country-code,.phone-input:focus-within input {border-color: var(--wine2);}
+.developer-credit-label {
+  font-family: sans-serif;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #c2a9a7;
+}
+
+.developer-credit-logo img {
+  display: block;
+  width: 145px;
+  height: auto;
+  object-fit: contain;
+}
+
+.developer-credit-logo {
+  display: inline-block;
+  transition: transform .3s ease;
+}
+
+.developer-credit-logo:hover {
+  transform: translateY(-3px);
+}
+
+.developer-credit-contact {
+  display: inline-block;
+  padding: 2px 6px;
+  font-family: sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: #cdb8b4;
+  text-decoration: none;
+}
 
 /* FIX: Restore the original booking form layout */
 @media (max-width: 600px) {
@@ -448,9 +481,21 @@ a:hover .arrow-icon{transform:translate(2px,-2px)}
 </footer>
 
 <div class="developer-credit">
-<span class="developer-credit-label">DESIGNED & DEVELOPED BY </span>
-<a href="https://contactme-nu.vercel.app/" class="developer-credit-name" target="_blank" rel="noopener noreferrer">Sambhav Gupta</a>
-<a href="https://wa.me/919431023534?text=Hi%20Sambhav%2C%20I%20want%20to%20make%20a%20website.%20Can%20you%20help%20me%20with%20my%20website%20project%3F" class="developer-credit-contact" target="_blank" rel="noopener noreferrer">+91 94310 23534</a>
+  <span class="developer-credit-label">DESIGNED & DEVELOPED BY</span>
+
+  <a
+    class="developer-credit-logo"
+    href="https://sambhav-glitch07.github.io/SambhavPortfolio/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Visit Sambhav Dev Portfolio"
+  >
+    <img src="/sambhav-dev-logo.png" alt="Sambhav Dev">
+  </a>
+
+  <a class="developer-credit-contact" href="https://wa.me/919431023534?text=Hi%20Sambhav%2C%20I%20want%20to%20make%20a%20website.%20Can%20you%20help%20me%20with%20my%20website%20project%3F">
+    Contact Developer
+  </a>
 </div>
 
 <a class="whatsapp-float" href="https://wa.me/916200919043?text=Hello%20Vibha%20Makeover!%20I%27d%20like%20to%20enquire%20about%20an%20appointment." target="_blank" rel="noopener noreferrer" aria-label="Ask a quick question on WhatsApp">
