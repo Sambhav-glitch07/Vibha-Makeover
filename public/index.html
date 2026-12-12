@@ -598,5 +598,39 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
  note.textContent='Selected photographs from Vibha Makeover’s portfolio.';
 })();
 </script>
+<!-- ===== Vibha add-on v2: replace the old add-on with this, just above </body> ===== -->
+<style>
+/* +91 and number field as one joined box */
+.booking-form .phone-input{display:flex;align-items:stretch;width:100%;border:1px solid var(--line);background:#fffdf9;transition:border-color .2s,box-shadow .2s}
+.booking-form .phone-input:focus-within{border-color:var(--wine2);box-shadow:0 0 0 3px #7a35491f}
+.booking-form .phone-input .country-code{flex:0 0 auto;display:flex;align-items:center;padding:0 14px;background:#f4e9df;border-right:1px solid var(--line);color:var(--wine);font-weight:700}
+.booking-form .phone-input input{flex:1 1 0;width:0;min-width:0;border:0;margin:0;outline:none}
+
+/* Premium Ask AI button */
+@property --ai-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.ask-ai{position:fixed;right:18px;bottom:82px;z-index:31;isolation:isolate;display:flex;align-items:center;gap:10px;height:50px;padding:0 22px 0 18px;border-radius:50px;border:1.5px solid transparent;background:linear-gradient(#131016,#131016) padding-box,conic-gradient(from var(--ai-angle),#4c8dff,#9b72ff,#e2708f,#f2c98a,#4c8dff) border-box;color:#f7f4ff;font-size:.82rem;font-weight:600;letter-spacing:.02em;box-shadow:0 10px 30px #13101640;animation:ai-flow 6s linear infinite;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ask-ai::before{content:"";position:absolute;inset:2px;border-radius:inherit;background:conic-gradient(from var(--ai-angle),#4c8dff,#9b72ff,#e2708f,#f2c98a,#4c8dff);filter:blur(16px);z-index:-1;animation:ai-flow 6s linear infinite,ai-breathe 4s ease-in-out infinite}
+.ask-ai:hover{transform:translateY(-3px)}
+.ask-ai:active{transform:scale(.96)}
+.ask-ai:focus-visible{outline:2px solid #9b72ff;outline-offset:4px}
+.ask-ai svg{width:22px;height:22px;overflow:visible}
+.ask-ai .star{transform-box:fill-box;transform-origin:center;animation:ai-glint 4s ease-in-out infinite}
+.ask-ai .star.small{animation-delay:.5s}
+@keyframes ai-flow{to{--ai-angle:360deg}}
+@keyframes ai-breathe{0%,100%{opacity:.3}50%{opacity:.75}}
+@keyframes ai-glint{0%,60%,100%{transform:none}78%{transform:scale(.72) rotate(90deg)}}
+@media(max-width:760px){.ask-ai{right:12px;bottom:70px;height:46px}}
+@media(prefers-reduced-motion:reduce){.ask-ai,.ask-ai::before,.ask-ai .star{animation:none}}
+</style>
+
+<a class="ask-ai" href="/beautyai.html" aria-label="Ask Vibha AI, open Beauty AI">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <defs><linearGradient id="askAiGrad" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6ea2ff"/><stop offset=".55" stop-color="#b694ff"/><stop offset="1" stop-color="#f3a0b5"/></linearGradient></defs>
+    <path class="star" fill="url(#askAiGrad)" d="M10 4C11 10 13 12 19 13C13 14 11 16 10 22C9 16 7 14 1 13C7 12 9 10 10 4Z"/>
+    <path class="star small" fill="url(#askAiGrad)" d="M19 1C19.4 4 20.5 5.100 23.500 5.500C20.500 5.900 19.400 7 19 10C18.600 7 17.500 5.900 14.500 5.500C17.500 5.100 18.600 4 19 1Z"/>
+  </svg>
+  Ask Vibha AI
+</a>
+<!-- ===== end of add-on ===== -->
 </body>
 </html>
