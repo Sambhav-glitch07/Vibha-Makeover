@@ -1,4 +1,4 @@
-// Vercel serverless endpoint for Vibha Makeover Beauty AI.
+// Vercel serverless endpoint for Vibha Makeover Vibha AI.
 // Add GROQ_API_KEY in Vercel Environment Variables. Never put it in public HTML.
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -10,7 +10,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
-    return res.status(503).json({ error: 'Beauty AI is not configured yet. Add GROQ_API_KEY in Vercel Environment Variables.' });
+    return res.status(503).json({ error: 'Vibha AI is not configured yet. Add GROQ_API_KEY in Vercel Environment Variables.' });
   }
 
   const message = typeof req.body?.message === 'string'
@@ -61,7 +61,7 @@ Rules: Do not invent prices, availability, credentials, product claims or servic
       // Avoid logging secrets or full user messages.
       console.error('Groq API error:', response.status, payload?.error?.code || payload?.error?.type || 'unknown');
       if (response.status === 429) {
-        return res.status(429).json({ error: 'The Beauty AI is busy right now. Please wait a moment and try again.' });
+        return res.status(429).json({ error: 'The Vibha AI is busy right now. Please wait a moment and try again.' });
       }
       return res.status(502).json({ error: 'The AI service could not answer right now. Please try again shortly.' });
     }
