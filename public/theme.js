@@ -52,6 +52,23 @@ G.look-ai body{background:#1e1f2f}
 G.look-ai body::before,G.look-ai body::after{display:none}
 G.look-ai header{background:none;border:0}
 G.look-ai .msg{border:2px solid #b8e0d8;border-radius:8px;box-shadow:4px 4px 0 #ff5a3c}
+header{z-index:810!important}
+.lightbox{z-index:1000!important}
+G .navlinks a,G .nav-mainlink,G .nav-ai-trigger{color:#1e1f2f;font-weight:700}
+G :is(.menu-btn,.menu){border:2px solid #1e1f2f;border-radius:14px;background:#ffc800;color:#1e1f2f;box-shadow:3px 3px 0 #1e1f2f}
+G .menu span{background:#1e1f2f}
+G .nav-chevron{width:8px;height:8px;border-width:0 3px 3px 0}
+G .nav-panel{background:#b8e0d8;border:3px solid #1e1f2f;border-radius:18px;box-shadow:5px 5px 0 #1e1f2f}
+G .nav-panel-intro{background:#ffc800;border:2px solid #1e1f2f;border-radius:12px}
+@media(max-width:760px){
+G .navlinks{background:#fafaf7;backdrop-filter:none;left:-6px;right:-6px;padding:14px;border:3px solid #1e1f2f;border-radius:24px;box-shadow:6px 6px 0 #1e1f2f}
+G .navlinks>a,G .nav-group{background:#fff;border:2px solid #1e1f2f;border-radius:16px;margin-bottom:10px;padding-left:16px;padding-right:16px}
+G .navlinks>a:nth-of-type(odd){background:#b8e0d8}
+G .navlinks>a:nth-of-type(3n){background:#ffc800}
+G .navlinks>.nav-group:first-child{background:#ff5a3c}
+G .nav-panel{box-shadow:none}
+G .mobile-nav-note a{color:#1e1f2f}
+}
 @media(max-width:760px){G .service-grid{grid-template-columns:1fr}.look-btn button{padding:8px 9px;font-size:11px}}
 `.replace(/\bG(?=[ .{])/g,G);
 
