@@ -70,6 +70,30 @@ G .nav-panel{box-shadow:none}
 G .mobile-nav-note a{color:#1e1f2f}
 }
 @media(max-width:760px){G .service-grid{grid-template-columns:1fr}.look-btn button{padding:8px 9px;font-size:11px}}
+.gz-ticker{display:none}
+G body{background:#fafaf7 radial-gradient(#1e1f2f1f 1.3px,transparent 1.3px) 0 0/22px 22px}
+G .hero-art::before,G .about-image::after,G .founder-portrait::before{display:none}
+G .hero-art::before{display:block;content:"glow up ✦";position:absolute;inset:auto;top:-16px;right:-6px;left:auto;width:auto;height:auto;z-index:3;background:#ff5a3c;color:#1e1f2f;border:3px solid #1e1f2f;border-radius:50px;padding:10px 18px;font:800 18px 'Bricolage Grotesque',sans-serif;box-shadow:4px 4px 0 #1e1f2f;animation:gz-wig 2.4s ease-in-out infinite}
+G .hero h1{font-size:clamp(3.8rem,15vw,7.2rem);line-height:.9}
+G .hero h1 .italic{background:#ff5a3c;box-shadow:6px 6px 0 #1e1f2f;border:3px solid #1e1f2f;padding:.02em .14em .1em;margin-top:.1em}
+G .hero-copy .eyebrow{display:inline-block;background:#b8e0d8;border:2px solid #1e1f2f;border-radius:30px;padding:8px 14px;color:#1e1f2f}
+G .hero-art img{box-shadow:10px 10px 0 #ffc800,10px 10px 0 3px #1e1f2f}
+G .gz-ticker{display:block;overflow:hidden;background:#ff5a3c;border-block:3px solid #1e1f2f;transform:rotate(1.5deg) scale(1.03);padding:13px 0;white-space:nowrap}
+G .gz-ticker div{display:inline-block;font:800 22px 'Bricolage Grotesque',sans-serif;color:#1e1f2f;text-transform:uppercase;animation:gz-run 18s linear infinite}
+G .section h2{font-size:clamp(3rem,13vw,5.4rem);line-height:.95}
+G .featured-work{background:#ff5a3c}
+G .featured-work :is(.section-intro,.gallery-note,.eyebrow){color:#1e1f2f}
+G .founder-section{background:#b8e0d8}
+G .service-card h3{font-size:2.3rem}
+G .service-no{color:#1e1f2f;background:#fff;border:2px solid #1e1f2f;border-radius:30px;padding:5px 11px;font-weight:700}
+G :is(.button,.filter,.cta a){transition:transform .2s cubic-bezier(.3,2,.5,1),box-shadow .2s}
+G :is(.button,.filter,.cta a):active{transform:translate(4px,4px) scale(.96);box-shadow:0 0 0 #1e1f2f!important}
+G .button:not(.light){animation:gz-pulse 2s ease-in-out infinite}
+@media(max-width:760px){G .whatsapp-float{font-size:0;gap:0;padding:15px;border:3px solid #1e1f2f}G .whatsapp-float svg{width:28px;height:28px}}
+@keyframes gz-run{to{transform:translateX(-50%)}}
+@keyframes gz-wig{50%{transform:rotate(7deg) scale(1.06)}}
+@keyframes gz-pulse{50%{scale:1.04}}
+@media(prefers-reduced-motion:reduce){G .gz-ticker div,G .hero-art::before,G .button{animation:none!important}}
 `.replace(/\bG(?=[ .{])/g,G);
 
 var f=document.createElement('link');f.rel='stylesheet';
@@ -89,6 +113,10 @@ document.addEventListener('DOMContentLoaded',function(){
     box.appendChild(b);
   });
   document.body.appendChild(box);
+  var strip=document.querySelector('.trust-strip');
+  if(strip){var tk=document.createElement('div');tk.className='gz-ticker';tk.setAttribute('aria-hidden','true');
+    var line=document.createElement('div');line.textContent='Bridal glam ✦ Soft glow ✦ Party looks ✦ Hair goals ✦ '.repeat(8);
+    tk.appendChild(line);strip.after(tk)}
   snow(ai);
 });
 
