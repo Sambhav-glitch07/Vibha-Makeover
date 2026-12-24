@@ -108,6 +108,17 @@ G .button:not(.light),G .nav-cta{background:#1e1f2f!important;color:#ffc800!impo
 G .hero h1 .italic{background:#ffc800;color:#1e1f2f}
 G .hero-art::before{left:-4px;right:auto;background:#ffc800}
 G .booking .button:not(.light){background:#ffc800!important;color:#1e1f2f!important}
+G .video-card{background:#fff;border:3px solid #1e1f2f;border-radius:24px;overflow:hidden;box-shadow:7px 7px 0 #1e1f2f}
+G .video-card:nth-child(3n+1){background:#ffc800}
+G .video-card:nth-child(3n+2){background:#b8e0d8}
+G .video-card .video-copy p{color:#1e1f2f}
+G .watch-link{display:inline-block;background:#1e1f2f;color:#ffc800;border:0;border-radius:30px;padding:10px 16px}
+G .channel-strip{background:#1e1f2f;border-block:4px solid #ff5a3c}
+G .channel-strip .eyebrow{color:#ffc800!important}
+G .channel-strip p{color:#fafaf7}
+G .channel-name span,G .footer-brand span{color:#ff5a3c}
+G .channel-strip .button.light{background:#ffc800;color:#1e1f2f}
+G .navlinks .active{color:#1e1f2f;border-bottom-width:2px}
 `.replace(/\bG(?=[ .{])/g,G);
 
 var f=document.createElement('link');f.rel='stylesheet';
