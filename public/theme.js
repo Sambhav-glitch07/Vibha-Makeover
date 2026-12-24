@@ -239,6 +239,7 @@ function snow(ai){
   addEventListener('touchstart',touch,{passive:true});
   addEventListener('touchmove',touch,{passive:true});
   addEventListener('mousemove',function(e){swipe(e.clientX,e.clientY)});
+  var lastY=scrollY,wind=0;
   function draw(t){
     var dt=Math.max(0,Math.min((t-last)/1000,.05));last=t;x.clearRect(0,0,w,h);
     var cols=ai?['#ffffff','#cfe4ff']:look==='genz'?['#5fb4e6','#8fd0f5']:['#5f93c4','#7fabd3'];
@@ -246,18 +247,29 @@ function snow(ai){
     var list2=surfaces();
     feed+=dt;
     if(feed>.12){feed=0;list2.forEach(function(s){add(s,Math.floor(Math.random()*s.a.length),R(.8,2.2))})}
+    var dy=scrollY-lastY;lastY=scrollY;
+    var push=Math.max(-520,Math.min(520,dy/Math.max(dt,.016)*.35));
+    wind+=(push-wind)*Math.min(1,dt*(dy?9:2.2)); /* quick to react, slow to settle */
+    if(Math.abs(dy)>5)list2.forEach(function(s){
+      var i=Math.floor(Math.random()*s.a.length);
+      if(s.a[i]>3&&puffs.length<70&&Math.random()<.35){
+        puffs.push({x:s.x+i*STEP,y:s.y-s.a[i],vx:R(-35,35),vy:(dy>0?1:-1)*R(20,90)-25,l:1,s:R(2,5),g:40,fade:.7});
+        s.a[i]*=.7;
+      }
+    });
     list2.forEach(pile);
     list.forEach(function(q){
       var was=q.y,px=q.x+Math.sin(q.p)*18;
-      q.y+=(14+q.s*2)*dt;q.p+=dt*.8;if(q.cr)q.a+=dt*.3;
+      var lift=Math.min(1,Math.abs(wind)/300);q.y+=((14+q.s*2)*(1-lift*.7)+wind*(.35+q.s/30))*dt;px+=Math.sin(q.p*2.3+q.i)*lift*14;q.a+=wind*dt*.004;q.p+=dt*.8;if(q.cr)q.a+=dt*.3;
       var hit=list2.find(function(s){var i=Math.floor((px-s.x)/STEP);return i>=0&&i<s.a.length&&was<s.y-s.a[i]&&q.y>=s.y-s.a[i]&&Math.random()<.6});
       if(hit)add(hit,Math.floor((px-hit.x)/STEP),q.s*.3);
       if(hit||q.y>h+q.s){q.y=-q.s-R(0,60);q.x=R(0,w)}
+      else if(q.y<-q.s-70){q.y=h+q.s;q.x=R(0,w)}
       x.save();x.globalAlpha=q.cr?1:.9;x.translate(px,q.y);x.rotate(q.a);
       x.drawImage(sprite(cols[q.i%cols.length],q.cr),-q.s/2,-q.s/2,q.s,q.s);x.restore();
     });
     puffs=puffs.filter(function(f){
-      f.l-=dt*1.4;f.vy+=260*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;
+      f.l-=dt*(f.fade||1.4);f.vy+=(f.g||260)*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;
       if(f.l<=0)return false;
       x.globalAlpha=f.l;x.drawImage(sprite(cols[0],false),f.x-f.s,f.y-f.s,f.s*2,f.s*2);x.globalAlpha=1;
       return true;
