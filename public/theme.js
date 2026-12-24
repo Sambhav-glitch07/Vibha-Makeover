@@ -96,7 +96,6 @@ G .service-no{color:#1e1f2f;background:#fff;border:2px solid #1e1f2f;border-radi
 G :is(.button,.filter,.cta a){transition:transform .2s cubic-bezier(.3,2,.5,1),box-shadow .2s}
 G :is(.button,.filter,.cta a):active{transform:translate(4px,4px) scale(.96);box-shadow:0 0 0 #1e1f2f!important}
 G .button:not(.light){animation:gz-pulse 2s ease-in-out infinite}
-@media(max-width:760px){G .whatsapp-float{font-size:0;gap:0;padding:15px;border:3px solid #1e1f2f}G .whatsapp-float svg{width:28px;height:28px}}
 @keyframes gz-run{to{transform:translateX(-50%)}}
 @keyframes gz-wig{50%{transform:rotate(7deg) scale(1.06)}}
 @keyframes gz-pulse{50%{scale:1.04}}
@@ -119,7 +118,15 @@ G .channel-strip p{color:#fafaf7}
 G .channel-name span,G .footer-brand span{color:#ff5a3c}
 G .channel-strip .button.light{background:#ffc800;color:#1e1f2f}
 G .navlinks .active{color:#1e1f2f;border-bottom-width:2px}
-`.replace(/\bG(?=[ .{])/g,G);
+G,G body{overflow-x:clip;max-width:100%}
+G section.hero:not(#home) h1{font-size:clamp(2.2rem,9.5vw,5rem);line-height:1.05;overflow-wrap:anywhere}
+@media(max-width:760px){
+G .whatsapp-float{right:12px;bottom:16px;height:50px;padding:0 18px;gap:8px;font-size:0;background:#25d366;color:#1e1f2f;border:3px solid #1e1f2f;box-shadow:4px 4px 0 #1e1f2f;border-radius:40px}
+G .whatsapp-float svg{width:24px;height:24px}
+G .whatsapp-float::after{content:"WhatsApp";font:700 14px 'Space Grotesk',sans-serif}
+G .ask-ai{bottom:86px;right:12px}
+}
+`.replace(/\bG(?=[ .{,])/g,G);
 
 var f=document.createElement('link');f.rel='stylesheet';
 f.href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Space+Grotesk:wght@400;500;700&display=swap';
