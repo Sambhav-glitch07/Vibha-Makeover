@@ -158,7 +158,7 @@ function snow(ai){
   var c=document.createElement('canvas');c.id='snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
   var x=c.getContext('2d'),w,h,list=[],last=0,cache={};
   function sprite(col,crystal){
-    var k=col+crystal;if(cache[k])return cache[k];
+    var k=col+crystal+look;if(cache[k])return cache[k];
     var e=document.createElement('canvas');e.width=e.height=96;var g=e.getContext('2d');g.translate(48,48);
     if(crystal){g.strokeStyle=col;g.lineWidth=3.5;g.lineCap='round';g.shadowColor=col;g.shadowBlur=5;
       for(var i=0;i<6;i++){g.beginPath();g.moveTo(0,0);g.lineTo(0,-40);
@@ -179,28 +179,49 @@ function snow(ai){
     var head=document.querySelector('header'),top=head?head.getBoundingClientRect().bottom:0,out=[];
     els.forEach(function(el){
       var r=el.getBoundingClientRect();
-      if(!r.width||r.top<top+8||r.top>h||(el.classList.contains('js-reveal')&&!el.classList.contains('revealed')))return;
-      var n=Math.ceil(r.width/STEP),a=piles.get(el);
-      if(!a||a.length!==n){a=new Array(n).fill(0);piles.set(el,a)}
-      out.push({x:r.left,y:r.top+2,a:a,max:13});
+      if(!r.width||r.top<top+10||r.top>h||(el.classList.contains('js-reveal')&&!el.classList.contains('revealed')))return;
+      var btn=el.classList.contains('button'),max=btn?7:11,n=Math.ceil(r.width/STEP),o=piles.get(el);
+      if(!o||o.length!==n){o=new Array(n).fill(max*.8);piles.set(el,o)}
+      /* tilted items: sit the snow on the real edge, not the corner of the box */
+      var tilt=Math.max(0,r.height-(el.offsetHeight||r.height))/2;
+      out.push({x:r.left,y:r.top+tilt+2,a:o,max:max,drip:btn?.45:1,over:5});
     });
-    var g=Math.ceil(w/STEP);if(ground.length!==g)ground=new Array(g).fill(0);
-    out.push({x:0,y:h,a:ground,max:22});
+    var g=Math.ceil(w/STEP);if(ground.length!==g)ground=new Array(g).fill(4);
+    out.push({x:0,y:h,a:ground,max:10,drip:0,over:0});
     return out;
   }
   function add(s,i,v){
-    for(var k=-3;k<=3;k++){var j=i+k;if(j>=0&&j<s.a.length){
-      var edge=Math.min(1,(j+1)/4,(s.a.length-j)/4);
-      s.a[j]=Math.min(s.max*edge,s.a[j]+v*(1-Math.abs(k)/4))}}
+    for(var k=-3;k<=3;k++){var j=i+k;if(j>=0&&j<s.a.length)s.a[j]=Math.min(s.max,s.a[j]+v*(1-Math.abs(k)/4))}
+  }
+  /* soft natural drift: smoothed heights, tapered ends, shaded, no outline */
+  function blob(s,from,to){
+    var pts=[],tall=0,len=to-from+1;
+    for(var i=from;i<=to;i++){
+      var sum=0,c=0;
+      for(var k=-3;k<=3;k++){var j=i+k;if(j>=from&&j<=to){sum+=s.a[j];c++}}
+      var taper=Math.sin(Math.min(1,(i-from+.6)/5,(to-i+.6)/5)*Math.PI/2);
+      var grain=1+.12*Math.sin(i*.45)+.07*Math.sin(i*1.3);
+      var v=sum/c*taper*grain;tall=Math.max(tall,v);
+      pts.push([s.x+i*STEP+STEP/2,s.y-v]);
+    }
+    var x0=s.x+from*STEP,x1=s.x+(from+len)*STEP;
+    var g=x.createLinearGradient(0,s.y-tall,0,s.y+3);
+    g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#f4f9fd');g.addColorStop(1,'#cfe0ee');
+    x.save();
+    x.shadowColor='rgba(46,70,104,.28)';x.shadowBlur=6;x.shadowOffsetY=2;
+    x.fillStyle=g;x.beginPath();x.moveTo(x0,s.y);
+    for(var n=0;n<pts.length-1;n++)x.quadraticCurveTo(pts[n][0],pts[n][1],(pts[n][0]+pts[n+1][0])/2,(pts[n][1]+pts[n+1][1])/2);
+    x.quadraticCurveTo(pts[pts.length-1][0],pts[pts.length-1][1],x1,s.y);
+    x.quadraticCurveTo((x0+x1)/2,s.y+5,x0,s.y);
+    x.fill();x.restore();
   }
   function pile(s){
-    var a=s.a,n=a.length;
-    if(!a.some(function(v){return v>.4}))return;
-    x.beginPath();x.moveTo(s.x,s.y);
-    for(var i=0;i<n;i++)x.lineTo(s.x+Math.min(i*STEP+STEP/2,(n-1)*STEP+STEP),s.y-a[i]);
-    x.lineTo(s.x+n*STEP,s.y);x.closePath();
-    x.fillStyle='#fff';x.strokeStyle=look==='genz'&&!ai?'#1e1f2f':'#9dbdda';x.lineWidth=1.2;x.lineJoin='round';
-    x.fill();x.stroke();
+    var from=-1;
+    for(var i=0;i<=s.a.length;i++){
+      var on=i<s.a.length&&s.a[i]>1;
+      if(on&&from<0)from=i;
+      if(!on&&from>=0){blob(s,from,i-1);from=-1}
+    }
   }
   function swipe(px,py){
     surfaces().forEach(function(s){
@@ -220,7 +241,7 @@ function snow(ai){
   addEventListener('mousemove',function(e){swipe(e.clientX,e.clientY)});
   function draw(t){
     var dt=Math.max(0,Math.min((t-last)/1000,.05));last=t;x.clearRect(0,0,w,h);
-    var cols=ai?['#ffffff','#cfe4ff']:look==='genz'?['#ff5a3c','#f2a900','#2fa892']:['#5f93c4','#7fabd3'];
+    var cols=ai?['#ffffff','#cfe4ff']:look==='genz'?['#5fb4e6','#8fd0f5']:['#5f93c4','#7fabd3'];
     tick+=dt;if(tick>1){tick=0;els=Array.from(document.querySelectorAll(SURF))}
     var list2=surfaces();
     feed+=dt;
