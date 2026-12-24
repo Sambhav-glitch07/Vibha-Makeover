@@ -3,6 +3,13 @@
 var root=document.documentElement,KEY='vibha-look',look='classic';
 try{look=localStorage.getItem(KEY)==='genz'?'genz':'classic'}catch(e){}
 root.dataset.look=look;
+var oldBar;
+function setBar(){
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}
+  if(oldBar===undefined)oldBar=m.content||'#f7f1e9';
+  m.content=look==='genz'?'#1e1f2f':oldBar;
+}
 
 var G='html[data-look=genz]';
 var css=`
@@ -94,6 +101,13 @@ G .button:not(.light){animation:gz-pulse 2s ease-in-out infinite}
 @keyframes gz-wig{50%{transform:rotate(7deg) scale(1.06)}}
 @keyframes gz-pulse{50%{scale:1.04}}
 @media(prefers-reduced-motion:reduce){G .gz-ticker div,G .hero-art::before,G .button{animation:none!important}}
+G{--muted:#2c2d40;--wine2:#b02a10}
+G .hero-copy p,G .micro-note{color:#1e1f2f;font-weight:500}
+G .micro-note{font-weight:700}
+G .button:not(.light),G .nav-cta{background:#1e1f2f!important;color:#ffc800!important;box-shadow:5px 5px 0 #ff5a3c!important}
+G .hero h1 .italic{background:#ffc800;color:#1e1f2f}
+G .hero-art::before{left:-4px;right:auto;background:#ffc800}
+G .booking .button:not(.light){background:#ffc800!important;color:#1e1f2f!important}
 `.replace(/\bG(?=[ .{])/g,G);
 
 var f=document.createElement('link');f.rel='stylesheet';
@@ -102,13 +116,14 @@ var s=document.createElement('style');s.textContent=css;
 document.head.append(f,s);
 
 document.addEventListener('DOMContentLoaded',function(){
+  setBar();
   var ai=/beautyai/.test(location.pathname)||!!document.querySelector('.msg');
   if(ai)root.classList.add('look-ai');
   var box=document.createElement('div');box.className='look-btn';box.setAttribute('role','group');box.setAttribute('aria-label','Website theme');
   [['classic','Classic'],['genz','Gen Z']].forEach(function(t){
     var b=document.createElement('button');b.type='button';b.textContent=t[1];b.dataset.v=t[0];
     b.setAttribute('aria-pressed',t[0]===look);
-    b.onclick=function(){look=root.dataset.look=t[0];try{localStorage.setItem(KEY,look)}catch(e){}
+    b.onclick=function(){look=root.dataset.look=t[0];setBar();try{localStorage.setItem(KEY,look)}catch(e){}
       box.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===look)})};
     box.appendChild(b);
   });
